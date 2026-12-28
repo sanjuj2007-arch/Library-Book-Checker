@@ -1,0 +1,27 @@
+LIBRARY BOOK CHECKER  |  QUESTION 12
+Run from Git Bash with bash tests/check.sh
+
+The tests copy src/main.sh to a new temporary directory. All ten books start
+available. Tests run in order. Each new run opens the same temporary catalogue.
+Only the temporary test directory is removed at the end.
+
+No.  Menu action or input                  Expected observation
+01   List available                        Available: 10 of 10
+02   Search 101                            101  Clean Code - Available
+03   Search tHe HoBbiT                     102  The Hobbit - Available
+04   Search 999                            Book not found.
+05   Search using only spaces              Enter a book ID or title.
+06   Enter menu option 9                   Choose 1 to 5.
+07   Issue Clean Code                      Issued: 101  Clean Code
+08   Restart and search 101                101  Clean Code - Issued
+09   Issue 101 again                       Clean Code is already issued.
+10   List available                        9 of 10, without Clean Code
+11   Return 101                            Returned: 101  Clean Code
+12   Return cLEAN cODE again               Clean Code is already available.
+13   Search 101                            101  Clean Code - Available
+14   Issue 101 through 110, then list      Available: 0 of 10
+15   Return 101 through 110, then list     Available: 10 of 10
+16   Choose 5                             Goodbye. The program exits.
+
+Release check for v1.0
+All 16 checks passed. Run the test script again to verify your own copy.
