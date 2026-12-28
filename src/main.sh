@@ -12,13 +12,28 @@ list_books() {
     done
 }
 
+find_book() {
+    for i in "${!books[@]}"; do
+        id=$((101 + i))
+        title=${books[i]}
+        [[ $1 == "$id" || ${1,,} == "${title,,}" ]] && return 0
+    done
+    return 1
+}
+
 echo "LIBRARY BOOK CHECKER"
 while true; do
-    echo "1 List available   5 Exit"
+    echo "1 List available   2 Search   5 Exit"
     read -rp "Choice: " choice || break
     case $choice in
-        1) list_books ;;
+        1) list_books; continue ;;
+        2) read -rp "Book ID or title: " query || break ;;
         5) break ;;
-        *) echo "Choose 1 or 5." ;;
+        *) echo "Choose 1, 2 or 5."; continue ;;
     esac
+    if ! find_book "$query"; then
+        echo "Book not found."
+        continue
+    fi
+    echo "$id  $title - Available"
 done
