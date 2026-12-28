@@ -1,0 +1,7 @@
+# Each checkout keeps its own record of issued books.
+/.loans/
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
